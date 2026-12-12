@@ -1,0 +1,8 @@
+<form class="quantity" action="/cart/update" method="post">
+  <%- include('csrf') %>
+  <input type="hidden" name="id" value="<%= item.id %>">
+  <input type="hidden" name="returnTo" value="<%= destination %>">
+  <label>Qty<input name="quantity" type="number" min="1" max="99" value="<%= item.quantity %>" required></label>
+  <button class="button small secondary" name="action" value="update">Update</button>
+  <button class="text-button" name="action" value="remove" formnovalidate>Remove</button>
+</form>

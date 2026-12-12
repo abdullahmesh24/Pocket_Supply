@@ -1,0 +1,33 @@
+<%- include('partials/header') %>
+<% if (home) { %>
+<section class="hero">
+  <div class="hero-copy">
+    <h1>Phone essentials<br>for every day.</h1>
+    <p>Protect your phone, keep it charged, and take your music with you.</p>
+    <a href="#products" class="button light">Shop accessories <span aria-hidden="true">↓</span></a>
+  </div>
+  <img src="/images/hero.webp" alt="A sage phone case, charger, and wireless earbuds" width="960" height="680" fetchpriority="high">
+</section>
+<% } %>
+<section id="products" class="section">
+  <div class="catalog-heading">
+    <% if (home) { %><h2>Shop accessories</h2><% } else { %><h1><%= title %></h1><% } %>
+    <form class="search" action="/search" method="get">
+      <label class="sr-only" for="search">Search accessories</label>
+      <input id="search" type="search" name="q" value="<%= search %>" maxlength="80" placeholder="Search accessories">
+      <button class="button secondary">Search</button>
+    </form>
+  </div>
+  <nav class="chips" aria-label="Filter by category">
+    <a class="<%= !category ? 'selected' : '' %>" href="/">All products</a>
+    <% for (const filter of categories) { %>
+      <a class="<%= category?.slug === filter.slug ? 'selected' : '' %>" href="/category/<%= filter.slug %>"><%= filter.name %></a>
+    <% } %>
+  </nav>
+  <% if (search) { %><p class="muted">Results for “<%= search %>”</p><% } %>
+  <% if (!products.length) { %><p>No products found.</p><% } %>
+  <div class="product-grid">
+    <% for (const item of products) { %><%- include('partials/card', { item }) %><% } %>
+  </div>
+</section>
+<%- include('partials/footer') %>

@@ -1,0 +1,23 @@
+<%- include('partials/header') %>
+<section class="page">
+  <div class="catalog-heading"><h1>My account</h1><a class="button secondary" href="/orders">View order history</a></div>
+  <div class="split">
+    <form class="panel form" action="/account" method="post">
+      <h2>Edit profile</h2><%- include('partials/csrf') %>
+      <p><%= profile.email %></p>
+      <label>Name<input name="name" value="<%= profile.name %>" minlength="2" maxlength="100" required></label>
+      <label>Phone<input type="tel" name="phone" value="<%= profile.phone %>" minlength="7" maxlength="25" required></label>
+      <label>Address<textarea name="address" minlength="5" maxlength="255" required><%= profile.address %></textarea></label>
+      <button class="button">Save profile</button>
+    </form>
+    <form class="panel form" action="/account/password" method="post">
+      <h2>Change password</h2><%- include('partials/csrf') %>
+      <label>Current password<input type="password" name="currentPassword" autocomplete="current-password" required></label>
+      <label>New password<input type="password" name="password" autocomplete="new-password" minlength="8" maxlength="72" required></label>
+      <label>Confirm password<input type="password" name="confirmPassword" autocomplete="new-password" minlength="8" maxlength="72" required></label>
+      <button class="button">Update password</button>
+    </form>
+  </div>
+  <form class="section" action="/logout" method="post"><%- include('partials/csrf') %><button class="button secondary">Sign out</button></form>
+</section>
+<%- include('partials/footer') %>

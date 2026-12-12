@@ -1,0 +1,19 @@
+digraph schema {
+  graph [rankdir=LR, bgcolor="white", pad=.25, nodesep=.35, ranksep=.8];
+  node [shape=record, style=filled, fillcolor="#edf3e9", color="#668470", fontname="DejaVu Sans", fontsize=11, margin=".14,.08"];
+  edge [color="#486757", fontname="DejaVu Sans", fontsize=9];
+  users [label="{users|PK id\lemail (unique)\lpassword_hash, role\lname, phone, address\l}"];
+  categories [label="{categories|PK id\lname, slug\l}"];
+  coupons [label="{coupons|PK code\lpercent_off, active\l}"];
+  products [label="{products|PK id\lFK category_id\lname, description, price\lstock, images, active\l}"];
+  orders [label="{orders|PK id\lFK user_id, coupon_code\lcheckout_token (unique)\lsubtotal, discount, total\laddress, payment, status, date\l}"];
+  items [label="{order_items|PK composite\lFK order_id, product_id\lproduct_name, price, quantity\l}"];
+  reviews [label="{reviews|PK id\lFK user_id, product_id\lrating, comment\l}"];
+  categories -> products [label="1 to many"];
+  users -> orders [label="1 to many"];
+  coupons -> orders [label="optional coupon"];
+  orders -> items [label="1 to many"];
+  products -> items [label="1 to many"];
+  users -> reviews [label="1 to many"];
+  products -> reviews [label="1 to many"];
+}

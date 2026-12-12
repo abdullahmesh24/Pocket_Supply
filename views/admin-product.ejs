@@ -1,0 +1,18 @@
+<%- include('partials/header') %>
+<section class="page narrow"><a class="back" href="/admin">← Dashboard</a><h1><%= title %></h1>
+<% if (error) { %><p class="notice error" role="alert"><%= error %></p><% } %>
+<form class="panel form" method="post" action="/admin/products/<%= product.id || 'new' %>">
+  <%- include('partials/csrf') %>
+  <label>Product name<input name="name" value="<%= product.name || '' %>" minlength="2" maxlength="120" required></label>
+  <label>Description<textarea name="description" minlength="8" maxlength="1500" required><%= product.description || '' %></textarea></label>
+  <label>Category<select name="category_id" required><% for (const category of categories) { %>
+    <option value="<%= category.id %>" <%= category.id === Number(product.category_id) ? 'selected' : '' %>><%= category.name %></option>
+  <% } %></select></label>
+  <label>Price (SAR)<input name="price" type="number" min=".01" max="99999" step=".01" value="<%= product.price || '' %>" required></label>
+  <label>Stock<input name="stock" type="number" min="0" max="65535" value="<%= product.stock ?? '' %>" required></label>
+  <label>Product artwork<select name="artwork" required><% for (const art of artwork) { %>
+    <option value="<%= art %>" <%= product.image === art + '.webp' ? 'selected' : '' %>><%= art %></option>
+  <% } %></select></label>
+  <button class="button">Save product</button>
+</form></section>
+<%- include('partials/footer') %>

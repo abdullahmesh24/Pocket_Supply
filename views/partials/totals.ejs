@@ -1,0 +1,5 @@
+<dl class="totals">
+  <div><dt>Subtotal</dt><dd><%= money(summary.subtotal) %></dd></div>
+  <% if (summary.coupon) { %><div><dt>Discount (<%= summary.coupon.code %>)</dt><dd>−<%= money(summary.discount) %></dd></div><% } %>
+  <div><dt>Total</dt><dd><%= money(summary.total) %></dd></div>
+</dl>

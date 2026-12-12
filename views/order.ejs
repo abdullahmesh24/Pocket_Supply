@@ -1,0 +1,17 @@
+<%- include('partials/header') %>
+<section class="page">
+  <a class="back" href="/orders">← My orders</a><h1><%= title %></h1>
+  <% if (success) { %><p class="notice">Thank you. Your order #<%= order.id %> was placed successfully.</p><% } %>
+  <div class="split checkout-grid">
+    <div class="panel"><h2>Order items</h2>
+      <% for (const item of items) { %><article class="line-item">
+        <div><h3><%= item.product_name %></h3><p><%= item.quantity %> × <%= money(item.unit_price) %></p></div>
+      </article><% } %>
+    </div>
+    <aside class="panel"><h2>Order details</h2><p><strong>Status</strong> <%= order.status %></p>
+      <p><strong>Shipping address</strong> <%= order.address %></p><p><strong>Payment</strong> Cash on delivery (demo)</p>
+      <%- include('partials/totals', { summary: { ...order, coupon: order.coupon_code ? { code: order.coupon_code } : null } }) %>
+    </aside>
+  </div>
+</section>
+<%- include('partials/footer') %>

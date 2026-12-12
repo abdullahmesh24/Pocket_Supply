@@ -1,0 +1,23 @@
+<%- include('partials/header') %>
+<section class="page">
+  <h1>Shopping bag</h1>
+  <% if (!summary.items.length) { %><p>Your bag is empty.</p><a class="button" href="/">Browse accessories</a><% } else { %>
+  <div class="split checkout-grid">
+    <div class="panel">
+      <% for (const item of summary.items) { %>
+      <article class="line-item">
+        <% if (item.image) { %><img src="/images/<%= item.image %>" alt="" width="90" height="68"><% } %>
+        <div><h3><%= item.name %></h3><p><%= money(item.price) %> each</p>
+          <% if (!item.available) { %><p class="muted">Quantity unavailable</p><% } %>
+          <%- include('partials/quantity', { item, destination: 'cart' }) %>
+        </div>
+      </article>
+      <% } %>
+    </div>
+    <aside class="panel summary"><h2>Bag total</h2><%- include('partials/totals') %>
+      <% if (summary.ready) { %><a class="button" href="/checkout">Go to checkout</a><% } %>
+    </aside>
+  </div>
+  <% } %>
+</section>
+<%- include('partials/footer') %>

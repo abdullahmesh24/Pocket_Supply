@@ -1,0 +1,29 @@
+{
+  "name": "pocket-supply",
+  "version": "1.0.0",
+  "description": "Phone accessories store for ITAP 4371",
+  "main": "index.js",
+  "scripts": {
+    "start": "node server.js",
+    "admin": "node database/create-admin.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "dotenv": "^17.4.2",
+    "ejs": "^3.1.10",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.6",
+    "express-session": "^1.19.0",
+    "express-validator": "^7.3.2",
+    "helmet": "^8.3.1",
+    "mysql2": "^3.26.6"
+  },
+  "private": true,
+  "engines": {
+    "node": ">=20"
+  }
+}

@@ -1,0 +1,20 @@
+<%- include('partials/header') %>
+<section class="page narrow">
+  <h1><%= title %></h1>
+  <% if (error) { %><p class="notice error" role="alert"><%= error %></p><% } %>
+  <form class="form panel" action="/<%= mode %>" method="post">
+    <%- include('partials/csrf') %>
+    <% if (mode === 'register') { %><label>Full name<input name="name" value="<%= values.name || '' %>" minlength="2" maxlength="100" autocomplete="name" required></label><% } %>
+    <label>Email<input type="email" name="email" maxlength="254" value="<%= values.email || '' %>" autocomplete="email" required></label>
+    <label>Password<input type="password" name="password" minlength="8" maxlength="72" autocomplete="<%= mode === 'login' ? 'current-password' : 'new-password' %>" required></label>
+    <% if (mode === 'register') { %>
+      <label>Confirm password<input type="password" name="confirmPassword" minlength="8" maxlength="72" autocomplete="new-password" required></label>
+      <label>Phone<input type="tel" name="phone" value="<%= values.phone || '' %>" minlength="7" maxlength="25" autocomplete="tel" required></label>
+      <label>Shipping address<textarea name="address" minlength="5" maxlength="255" autocomplete="street-address" required><%= values.address || '' %></textarea></label>
+    <% } %>
+    <button class="button"><%= title %></button>
+    <% if (mode === 'login') { %><p>New customer? <a href="/register">Create an account</a></p>
+    <% } else { %><p>Already registered? <a href="/login">Sign in</a></p><% } %>
+  </form>
+</section>
+<%- include('partials/footer') %>

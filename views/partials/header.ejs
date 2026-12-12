@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title><%= title %> | Pocket Supply</title>
+  <link rel="stylesheet" href="/css/store.css">
+  <script src="/js/store.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="shell nav">
+    <a class="brand" href="/">Pocket<span>Supply.</span></a>
+    <nav aria-label="Product categories" class="category-nav">
+      <a href="/category/cases">Cases</a><a href="/category/chargers">Chargers</a><a href="/category/audio">Audio</a>
+    </nav>
+    <div class="nav-actions">
+      <% if (user) { %>
+        <a href="/account">Account</a>
+        <% if (user.role === 'admin') { %><a href="/admin">Admin</a><% } %>
+      <% } else { %><a href="/login">Sign in</a><a class="register-link" href="/register">Register</a><% } %>
+      <a class="bag" href="/cart">Bag <span><%= cartCount %></span></a>
+    </div>
+  </div>
+</header>
+<main id="main" class="shell">
+<% if (notice) { %><p class="notice" role="status"><%= notice %></p><% } %>

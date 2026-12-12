@@ -1,0 +1,12 @@
+<%- include('partials/header') %>
+<section class="page"><h1>My orders</h1>
+<% if (!orders.length) { %><p>You haven’t placed an order yet.</p><a class="button" href="/">Browse accessories</a><% } %>
+<div class="order-list">
+<% for (const order of orders) { %>
+  <a class="panel order-link" href="/orders/<%= order.id %>"><strong>Order #<%= order.id %></strong>
+    <span><%= new Intl.DateTimeFormat('en-GB',{dateStyle:'medium',timeZone:'Asia/Riyadh'}).format(order.created_at) %></span>
+    <span class="status"><%= order.status %></span><strong><%= money(order.total) %></strong>
+  </a>
+<% } %>
+</div></section>
+<%- include('partials/footer') %>

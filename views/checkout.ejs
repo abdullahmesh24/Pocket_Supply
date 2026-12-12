@@ -1,0 +1,32 @@
+<%- include('partials/header') %>
+<section class="page">
+  <a class="back" href="/cart">← Shopping bag</a><h1>Checkout</h1>
+  <div class="split checkout-grid">
+    <div class="panel">
+      <h2>Shipping and payment</h2>
+      <form class="form" action="/checkout" method="post">
+        <%- include('partials/csrf') %><input type="hidden" name="checkoutToken" value="<%= token %>">
+        <label>Shipping address<textarea name="address" minlength="5" maxlength="255" required><%= profile.address %></textarea></label>
+        <label>Payment method<select name="payment" required><option value="cod">Cash on delivery</option></select></label>
+        <p class="muted">This is a demo order. No payment will be collected.</p>
+        <button class="button" <%= summary.ready ? '' : 'disabled' %>>Place order</button>
+      </form>
+    </div>
+    <aside class="panel summary"><h2>Order summary</h2>
+      <% for (const item of summary.items) { %>
+        <article class="line-item">
+          <div><h3><%= item.name %></h3><p><%= money(item.lineTotal) %></p>
+          <% if (!item.available) { %><p class="muted">Quantity unavailable</p><% } %>
+          <%- include('partials/quantity', { item, destination: 'checkout' }) %></div>
+        </article>
+      <% } %>
+      <form class="form" action="/checkout/coupon" method="post">
+        <%- include('partials/csrf') %>
+        <label>Discount code<input name="code" maxlength="20" value="<%= summary.coupon?.code || '' %>"></label>
+        <button class="button secondary">Apply code</button>
+      </form>
+      <%- include('partials/totals') %>
+    </aside>
+  </div>
+</section>
+<%- include('partials/footer') %>
